@@ -27,6 +27,3 @@ Drag the project folder (or its ZIP contents) into Netlify Drop, or connect the 
 - The NO button dodges touch/pointer interaction.
 - Reduced-motion preferences are respected.
 - The layout is optimized for narrow portrait screens and avoids horizontal scrolling.
-
-## 3D teddy animation update
-The teddy is now built from layered CSS shapes with soft radial gradients, plush-style highlights and shadows, subtle 3D tilt, floating movement, blinking eyes and a pulsing heart. The sorry screen has a tilted/sad teddy pose and the celebration teddy dances. The effect is CSS-only and does not require an external 3D library or model download.

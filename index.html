@@ -21,35 +21,58 @@
     <section class="screen active" id="welcome" aria-labelledby="welcomeTitle">
       <p class="eyebrow">a tiny note for my favourite human</p>
       <div class="teddy-wrap" aria-hidden="true">
-        <div class="teddy-3d teddy-welcome" role="img" aria-label="Cute 3D teddy bear holding a pink heart">
-          <span class="bear-shadow"></span>
-          <span class="bear-ear ear-left"><i></i></span><span class="bear-ear ear-right"><i></i></span>
-          <span class="bear-body"><i class="belly"></i></span>
-          <span class="bear-foot foot-left"></span><span class="bear-foot foot-right"></span>
-          <span class="bear-arm arm-left"></span><span class="bear-arm arm-right"></span>
-          <span class="bear-head"><i class="head-shine"></i><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="muzzle"></i><i class="nose"></i><i class="smile"></i><i class="cheek cheek-left"></i><i class="cheek cheek-right"></i></span>
-          <span class="bear-heart">♥</span>
-        </div>
+        <svg class="teddy" viewBox="0 0 240 250" role="img">
+          <ellipse cx="120" cy="229" rx="68" ry="12" fill="#d98c9d" opacity=".22"/>
+          <g class="teddy-body">
+            <circle cx="69" cy="54" r="29" fill="#b97850"/><circle cx="171" cy="54" r="29" fill="#b97850"/>
+            <circle cx="69" cy="54" r="15" fill="#f4c9b2"/><circle cx="171" cy="54" r="15" fill="#f4c9b2"/>
+            <ellipse cx="120" cy="91" rx="69" ry="65" fill="#c98b62"/>
+            <ellipse cx="120" cy="104" rx="48" ry="39" fill="#f5d8c4"/>
+            <ellipse cx="120" cy="183" rx="65" ry="58" fill="#c98b62"/>
+            <ellipse cx="120" cy="184" rx="37" ry="34" fill="#f5d8c4"/>
+            <ellipse cx="57" cy="185" rx="20" ry="31" fill="#b97850" transform="rotate(25 57 185)"/>
+            <ellipse cx="183" cy="185" rx="20" ry="31" fill="#b97850" transform="rotate(-25 183 185)"/>
+            <ellipse cx="88" cy="225" rx="27" ry="15" fill="#b97850"/><ellipse cx="152" cy="225" rx="27" ry="15" fill="#b97850"/>
+            <circle cx="96" cy="91" r="5" fill="#4b302b"/><circle cx="144" cy="91" r="5" fill="#4b302b"/>
+            <ellipse cx="120" cy="108" rx="11" ry="8" fill="#71453b"/>
+            <path d="M112 119 Q120 129 128 119" fill="none" stroke="#71453b" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="79" cy="111" rx="11" ry="6" fill="#ef9da8" opacity=".7"/><ellipse cx="161" cy="111" rx="11" ry="6" fill="#ef9da8" opacity=".7"/>
+            <path d="M94 31 Q120 13 146 31" fill="none" stroke="#e8b79b" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+          </g>
+          <path d="M120 156 C105 140 82 153 91 172 C98 186 120 198 120 198 C120 198 142 186 149 172 C158 153 135 140 120 156Z" fill="#ff6f91"/>
+          <path d="M105 164 Q120 157 135 164" fill="none" stroke="#ffb5c7" stroke-width="3" stroke-linecap="round"/>
+        </svg>
         <span class="float-heart">💗</span>
       </div>
       <h1 id="welcomeTitle">Hey <span class="friend-name">Shiwani</span>! 🥺</h1>
       <p class="message">Ek baat suno na!</p>
       <button class="primary-btn" id="startBtn">Suno na 💌</button>
+      <div class="customize">
+        <label for="nameInput">Personalize name (optional)</label>
+        <input id="nameInput" type="text" maxlength="24" placeholder="Bestie's name" autocomplete="off">
+        <label class="photo-label" for="photoInput">Add bestie photo (optional) 📷</label>
+        <input id="photoInput" class="file-input" type="file" accept="image/*">
+        <img id="friendPhoto" class="friend-photo" alt="Your bestie's selected photo" hidden>
+      </div>
       <p class="tiny-note">made with a little courage & lots of friendship</p>
     </section>
 
     <section class="screen" id="sorry" aria-labelledby="sorryTitle">
       <p class="eyebrow">from your silly dost</p>
       <div class="teddy-wrap sorry-bear" aria-hidden="true">
-        <div class="teddy-3d teddy-sorry" role="img" aria-label="Cute 3D teddy bear holding a sorry heart">
-          <span class="bear-shadow"></span>
-          <span class="bear-ear ear-left"><i></i></span><span class="bear-ear ear-right"><i></i></span>
-          <span class="bear-body"><i class="belly"></i></span>
-          <span class="bear-foot foot-left"></span><span class="bear-foot foot-right"></span>
-          <span class="bear-arm arm-left"></span><span class="bear-arm arm-right"></span>
-          <span class="bear-head"><i class="head-shine"></i><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="muzzle"></i><i class="nose"></i><i class="smile"></i><i class="cheek cheek-left"></i><i class="cheek cheek-right"></i></span>
-          <span class="bear-heart sorry-heart">SORRY</span>
-        </div>
+        <svg class="teddy" viewBox="0 0 240 250">
+          <ellipse cx="120" cy="229" rx="68" ry="12" fill="#d98c9d" opacity=".22"/>
+          <circle cx="69" cy="54" r="29" fill="#b97850"/><circle cx="171" cy="54" r="29" fill="#b97850"/>
+          <circle cx="69" cy="54" r="15" fill="#f4c9b2"/><circle cx="171" cy="54" r="15" fill="#f4c9b2"/>
+          <ellipse cx="120" cy="91" rx="69" ry="65" fill="#c98b62"/><ellipse cx="120" cy="104" rx="48" ry="39" fill="#f5d8c4"/>
+          <ellipse cx="120" cy="183" rx="65" ry="58" fill="#c98b62"/><ellipse cx="120" cy="184" rx="37" ry="34" fill="#f5d8c4"/>
+          <ellipse cx="57" cy="185" rx="20" ry="31" fill="#b97850" transform="rotate(25 57 185)"/><ellipse cx="183" cy="185" rx="20" ry="31" fill="#b97850" transform="rotate(-25 183 185)"/>
+          <ellipse cx="88" cy="225" rx="27" ry="15" fill="#b97850"/><ellipse cx="152" cy="225" rx="27" ry="15" fill="#b97850"/>
+          <circle cx="96" cy="91" r="5" fill="#4b302b"/><circle cx="144" cy="91" r="5" fill="#4b302b"/>
+          <ellipse cx="120" cy="108" rx="11" ry="8" fill="#71453b"/><path d="M111 124 Q120 116 129 124" fill="none" stroke="#71453b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M120 150 C105 134 82 147 91 166 C98 180 120 192 120 192 C120 192 142 180 149 166 C158 147 135 134 120 150Z" fill="#ff6f91"/>
+          <text x="120" y="166" text-anchor="middle" font-size="12" font-weight="900" fill="white">SORRY</text>
+        </svg>
         <span class="tear">💧</span>
       </div>
       <h2 id="sorryTitle">Sorry Yaar! 😭</h2>
@@ -70,19 +93,12 @@
     </section>
 
     <section class="screen celebration" id="celebration" aria-labelledby="yayTitle">
-      <div class="celebrate-bear" aria-hidden="true"><div class="teddy-3d teddy-celebrate" role="img" aria-label="Cute 3D teddy bear holding a pink heart">
-          <span class="bear-shadow"></span>
-          <span class="bear-ear ear-left"><i></i></span><span class="bear-ear ear-right"><i></i></span>
-          <span class="bear-body"><i class="belly"></i></span>
-          <span class="bear-foot foot-left"></span><span class="bear-foot foot-right"></span>
-          <span class="bear-arm arm-left"></span><span class="bear-arm arm-right"></span>
-          <span class="bear-head"><i class="head-shine"></i><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="muzzle"></i><i class="nose"></i><i class="smile"></i><i class="cheek cheek-left"></i><i class="cheek cheek-right"></i></span>
-          <span class="bear-heart">♥</span>
-        </div></div>
+      <div class="celebrate-bear" aria-hidden="true">🧸💞</div>
       <div class="flower flower-a">🌼</div><div class="flower flower-b">🌸</div><div class="flower flower-c">🌷</div>
       <p class="eyebrow">bestie level: unbreakable</p>
       <h2 id="yayTitle">Yayyyy! 🥳</h2>
-      <p class="message">Thank You 🫂</p>
+      <p class="message">Thank You Bestie! 🫂<br>Love You Dost! 💗</p>
+      <div class="forever">Dosti Forever! ♾️❤️</div>
       <button class="primary-btn restart-main" id="againBtn">Phir se dekho ↻</button>
       <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
     </section>

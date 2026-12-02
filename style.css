@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--pink:#ff7198;--deep:#df4f7b;--ink:#633b50;--cream:#fff8fa;--soft:#ffe7ef}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;width:100%;overflow-x:hidden}
+body{font-family:'Nunito',system-ui,-apple-system,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#fff 0 5%,transparent 30%),linear-gradient(145deg,#ffeef3,#ffdce8 55%,#fff0f5);overscroll-behavior:none}
+button{font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.app{position:relative;min-height:100svh;width:100%;max-width:480px;margin:auto;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:68px 22px 38px;isolation:isolate}
+.app:before,.app:after{content:"";position:absolute;border-radius:50%;z-index:-1;filter:blur(1px);opacity:.55}
+.app:before{width:220px;height:220px;background:#ffc5d7;top:-110px;left:-95px}
+.app:after{width:180px;height:180px;background:#fff;right:-90px;bottom:8%;opacity:.65}
+.top-actions{position:absolute;top:max(16px,env(safe-area-inset-top));right:18px;display:flex;gap:10px;z-index:20}
+.icon-btn{width:42px;height:42px;border:1px solid #ffffffb8;border-radius:50%;background:#ffffffb8;color:var(--deep);font-size:23px;box-shadow:0 5px 18px #c96c8730;cursor:pointer}
+.screen{width:100%;display:none;flex-direction:column;align-items:center;text-align:center;animation:screenIn .55s cubic-bezier(.2,.8,.2,1) both}
+.screen.active{display:flex}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:900;color:#bf6a85;margin:0 0 12px}
+h1,h2{margin:4px 0 8px;font-size:clamp(30px,8vw,39px);line-height:1.12;font-weight:900;letter-spacing:-1px;color:#713e56}
+h1 span{color:var(--deep)}
+.message{font-size:clamp(18px,5vw,22px);font-weight:800;line-height:1.55;margin:7px 0 22px;color:#81546a}
+.tiny-note{font-size:11px;letter-spacing:.3px;color:#b57b91;margin:18px 0 0;font-weight:700}
+.teddy-wrap{position:relative;width:min(67vw,255px);margin:0 auto 15px;filter:drop-shadow(0 16px 13px #9e53602b);animation:bob 3s ease-in-out infinite}
+.teddy{width:100%;height:auto;overflow:visible}
+.float-heart{position:absolute;right:0;top:5%;font-size:30px;animation:float 2s ease-in-out infinite}
+.tear{position:absolute;right:17%;top:30%;font-size:21px;animation:tear 1.8s ease-in-out infinite}
+.primary-btn,.yes-btn,.no-btn{border:0;border-radius:999px;min-height:54px;padding:14px 28px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 9px 20px #d85f8240;transition:transform .18s,box-shadow .18s}
+.primary-btn,.yes-btn{color:white;background:linear-gradient(135deg,#ff8eac,#ed5c88)}
+.primary-btn:active,.yes-btn:active,.no-btn:active{transform:scale(.96)}
+.primary-btn{min-width:190px}
+.sorry-bear{width:min(61vw,230px);margin-bottom:8px}
+.sorry-bear .teddy{animation:wiggle 3s ease-in-out infinite}
+.question-title{font-size:clamp(29px,8vw,37px);margin:0 0 10px}
+.question-title span{white-space:nowrap}
+.mini-bear{font-size:55px;filter:drop-shadow(0 8px 8px #bd668344);animation:bob 2.3s ease-in-out infinite;margin-bottom:4px}
+.no-message{min-height:27px;margin:0 0 15px;color:#c34f79;font-weight:900;font-size:15px}
+.button-area{width:100%;display:flex;justify-content:center;align-items:center;gap:18px;min-height:78px;position:relative}
+.yes-btn{min-width:125px;font-size:18px}
+.no-btn{min-width:115px;background:#fff;color:#9c6178;border:2px solid #f4bfd0;box-shadow:0 8px 18px #d66c8b25;position:relative}
+.celebration{position:relative}
+.celebrate-bear{font-size:86px;line-height:1.3;filter:drop-shadow(0 12px 12px #c66b8540);animation:celebrate 1s ease-in-out infinite alternate;margin:8px 0}
+.celebration h2{font-size:clamp(42px,11vw,54px);color:#e44f80}
+.forever{font-size:clamp(22px,6vw,28px);font-weight:900;color:#b34d76;background:#fff9;border:1px solid #fff;padding:12px 20px;border-radius:24px;margin:5px 0 20px;box-shadow:0 8px 22px #cf6c8520}
+.restart-main{position:relative;z-index:4}
+.flower{position:absolute;font-size:32px;animation:flowerFloat 3s ease-in-out infinite}
+.flower-a{top:5%;left:4%}.flower-b{top:24%;right:2%;animation-delay:.7s}.flower-c{bottom:13%;left:6%;animation-delay:1.2s}
+.confetti-layer{position:absolute;inset:-20px;pointer-events:none;overflow:hidden;z-index:-1}
+.confetti{position:absolute;top:-20px;width:8px;height:13px;border-radius:3px;animation:fall var(--dur) linear forwards;opacity:.9}
+.sparkle{position:absolute;color:#e77b9c;font-size:26px;animation:twinkle 2.5s ease-in-out infinite}
+.sparkle-one{top:19%;left:8%}.sparkle-two{right:9%;top:36%;animation-delay:1s}
+.petal{position:absolute;font-size:24px;opacity:.55;animation:float 4s ease-in-out infinite}
+.petal-one{left:5%;bottom:16%}.petal-two{right:4%;bottom:28%;animation-delay:1.4s}
+footer{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));font-size:10px;color:#c18499;letter-spacing:.5px;text-align:center}
+@keyframes screenIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-13px) rotate(8deg)}}
+@keyframes wiggle{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-4deg)}97%{transform:rotate(4deg)}}
+@keyframes tear{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(10px);opacity:1}}
+@keyframes celebrate{from{transform:translateY(0) rotate(-5deg) scale(1)}to{transform:translateY(-12px) rotate(5deg) scale(1.08)}}
+@keyframes flowerFloat{0%,100%{transform:translateY(0) rotate(-10deg)}50%{transform:translateY(-18px) rotate(12deg)}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes fall{to{transform:translate3d(var(--drift),110svh,0) rotate(720deg);opacity:.1}}
+@media(min-width:481px){body{display:grid;place-items:center;min-height:100svh}.app{min-height:min(900px,100svh);border-radius:30px;box-shadow:0 20px 80px #b95b7830}}
+@media(max-height:680px){.app{padding-top:58px;padding-bottom:34px}.teddy-wrap{width:min(48vw,190px);margin-bottom:7px}.sorry-bear{width:min(44vw,175px)}.message{margin:4px 0 13px}.eyebrow{margin-bottom:6px}.tiny-note{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+.customize{width:min(100%,280px);display:grid;gap:6px;margin-top:18px;text-align:left}
+.customize label{font-size:11px;font-weight:900;color:#b76d86;padding-left:5px}
+.customize input[type="text"]{width:100%;height:40px;border:1px solid #f3bfd0;border-radius:14px;background:#fff9;padding:0 12px;color:#713e56;font:700 14px 'Nunito',sans-serif;outline:none}
+.customize input[type="text"]:focus{border-color:#ed6b91;box-shadow:0 0 0 3px #ff9fba30}
+.photo-label{display:inline-flex;align-items:center;justify-content:center;background:#fff9;border:1px dashed #e9a5ba;border-radius:14px;padding:10px;cursor:pointer;text-align:center}
+.file-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.friend-photo{width:74px;height:74px;object-fit:cover;border-radius:50%;border:3px solid white;box-shadow:0 5px 18px #c96c8740;justify-self:center}
+
+/* Soft 3D teddy upgrade: layered gradients, highlights and plush shadows */
+.teddy-wrap{perspective:900px;filter:none;animation:none;isolation:isolate}
+.teddy-3d{position:relative;width:220px;height:235px;margin:0 auto;transform-style:preserve-3d;animation:teddyFloat 3.6s ease-in-out infinite;filter:drop-shadow(0 18px 13px #8d4c5a2b)}
+.bear-shadow{position:absolute;z-index:-2;left:29px;right:29px;bottom:0;height:19px;border-radius:50%;background:#a95c7338;filter:blur(8px);animation:shadowPulse 3.6s ease-in-out infinite}
+.bear-head,.bear-body,.bear-ear,.bear-arm,.bear-foot{position:absolute;display:block;background:radial-gradient(ellipse at 32% 22%,#f2c69f 0%,#d69b70 34%,#b97850 76%,#8d573f 100%);box-shadow:inset 8px 7px 13px #fff5,inset -9px -12px 16px #75432b35,0 8px 12px #78452d25}
+.bear-head{z-index:5;left:48px;top:16px;width:124px;height:119px;border-radius:48% 48% 46% 46%;transform:translateZ(18px);background:radial-gradient(ellipse at 34% 20%,#f8d5b4 0%,#dba477 38%,#bd8057 76%,#945b40 100%)}
+.bear-ear{z-index:2;top:5px;width:58px;height:61px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#eac09a,#b97850 75%,#8e563e);}
+.ear-left{left:37px;transform:rotate(-24deg) translateZ(4px)}.ear-right{right:37px;transform:rotate(24deg) translateZ(4px)}
+.bear-ear i{position:absolute;inset:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f8d8c8,#d9958d 85%);box-shadow:inset 2px 3px 5px #8f4d4930}
+.bear-body{z-index:1;left:54px;top:116px;width:112px;height:104px;border-radius:48% 48% 42% 42%;transform:translateZ(5px);background:radial-gradient(ellipse at 35% 18%,#edc09a 0%,#c88b62 48%,#a96b4c 100%)}
+.belly{position:absolute;left:25px;top:23px;width:63px;height:68px;border-radius:50%;background:radial-gradient(ellipse at 35% 28%,#fff0df,#efd0b7 75%,#d4a58a);box-shadow:inset 4px 4px 9px #fff8,inset -4px -5px 9px #9e5e4430}
+.bear-foot{z-index:3;top:192px;width:57px;height:34px;border-radius:50%;background:radial-gradient(ellipse at 35% 25%,#edc09a,#bd8058 72%,#8e563e)}
+.foot-left{left:43px;transform:rotate(-10deg) translateZ(12px)}.foot-right{right:43px;transform:rotate(10deg) translateZ(12px)}
+.bear-arm{z-index:6;top:137px;width:39px;height:69px;border-radius:48%;background:radial-gradient(ellipse at 30% 20%,#edc09a,#bd8058 72%,#8e563e)}
+.arm-left{left:37px;transform:rotate(28deg) translateZ(21px)}.arm-right{right:37px;transform:rotate(-28deg) translateZ(21px)}
+.eye{position:absolute;top:52px;width:8px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff 0 12%,#57382e 28% 100%);box-shadow:0 1px 2px #553126;animation:blink 5.2s infinite}
+.eye-left{left:32px}.eye-right{right:32px}
+.muzzle{position:absolute;left:42px;top:68px;width:42px;height:30px;border-radius:50%;background:radial-gradient(ellipse at 35% 25%,#fff0e3,#edcfb9 78%);box-shadow:inset 2px 3px 5px #fff9}
+.nose{position:absolute;z-index:2;left:58px;top:70px;width:12px;height:9px;border-radius:55% 55% 65% 65%;background:linear-gradient(145deg,#815144,#4b302b);box-shadow:inset 2px 1px 2px #fff5}
+.smile{position:absolute;z-index:2;left:59px;top:81px;width:10px;height:7px;border-bottom:2px solid #704538;border-radius:0 0 50% 50%}
+.cheek{position:absolute;top:78px;width:16px;height:8px;border-radius:50%;background:#ef9ba4;filter:blur(3px);opacity:.8}.cheek-left{left:17px}.cheek-right{right:17px}
+.head-shine{position:absolute;top:15px;left:22px;width:32px;height:15px;border-radius:50%;background:#fff6;filter:blur(5px);transform:rotate(-28deg)}
+.bear-heart{position:absolute;z-index:8;left:50%;top:139px;transform:translateX(-50%) translateZ(35px);font-size:47px;line-height:1;color:#ff648b;text-shadow:0 3px 0 #c9426b,0 7px 13px #a33c6545;animation:heartBeat 1.5s ease-in-out infinite}
+.sorry-heart{font-size:15px;font-weight:1000;letter-spacing:.5px;color:white;text-shadow:0 1px 2px #b63d64;top:153px;white-space:nowrap}
+.teddy-sorry .bear-head{transform:translateZ(18px) rotate(-5deg)}
+.teddy-sorry .bear-head .eye{height:8px;transform:rotate(12deg)}
+.teddy-celebrate{transform:scale(1.05);animation:teddyDance .65s ease-in-out infinite alternate}
+.teddy-celebrate .bear-heart{top:138px}
+.sorry-bear .teddy-3d{width:205px;height:220px;transform:scale(.94)}
+.celebrate-bear .teddy-3d{width:220px;height:235px}
+@keyframes teddyFloat{0%,100%{transform:translateY(0) rotateY(-5deg) rotateZ(-1deg)}50%{transform:translateY(-10px) rotateY(5deg) rotateZ(1deg)}}
+@keyframes teddyDance{from{transform:rotate(-8deg) translateY(0) scale(1.02)}to{transform:rotate(8deg) translateY(-9px) scale(1.06)}}
+@keyframes heartBeat{0%,100%{transform:translateX(-50%) translateZ(35px) scale(1)}15%{transform:translateX(-50%) translateZ(35px) scale(1.17)}30%{transform:translateX(-50%) translateZ(35px) scale(1)}}
+@keyframes shadowPulse{0%,100%{transform:scaleX(1);opacity:.7}50%{transform:scaleX(.82);opacity:.4}}
+@keyframes blink{0%,46%,49%,100%{transform:scaleY(1)}47.5%{transform:scaleY(.12)}}
+@media(max-height:680px){.teddy-3d{transform:scale(.82);transform-origin:top center;margin-bottom:-35px}.sorry-bear .teddy-3d{transform:scale(.78);margin-bottom:-38px}}
+@media(prefers-reduced-motion:reduce){.teddy-3d,.bear-shadow,.bear-heart,.eye{animation:none!important}}
